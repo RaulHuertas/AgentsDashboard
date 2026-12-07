@@ -1,7 +1,11 @@
+#define USE_TFT_ESPI_LIBRARY
+#include <lv_xiao_round_screen.h>
+
+#include <TFT_eSPI.h>
+
 #include <lvgl.h>
 
-#define USE_TFT_ESPI_LIBRARY
-#include "lv_xiao_round_screen.h"
+
 #include "AgentsDashboard.h"
 #include "ATCommandScanner.h"
 

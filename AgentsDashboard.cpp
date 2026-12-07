@@ -85,8 +85,7 @@ void setStatusCircleLabel(uint8_t circle_index, const char *text) {
     strncpy(agents[circle_index].name, text, limitedLen);
     agents[circle_index].name[limitedLen] = 0;
 
-    lv_label_set_text_fmt(status_labels[circle_index], "%.8s", agents[circle_index].name);
-    //lv_obj_set_style_text_color(status_labels[circle_index], lv_color_black(), LV_PART_MAIN);
+    lv_label_set_text_fmt(status_labels[circle_index], "%.10s", agents[circle_index].name);
 }
 
 void initializeDashboard(){
@@ -98,7 +97,7 @@ void initializeDashboard(){
     lv_obj_set_style_bg_opa(lv_scr_act(), LV_OPA_COVER, LV_PART_MAIN); 
     //Draw the title
     title_label = lv_label_create(lv_scr_act());
-    lv_label_set_text(title_label, "Agents Monitor");
+    lv_label_set_text(title_label, "Nuty");
     lv_obj_set_style_text_color(title_label, lv_color_white(), LV_PART_MAIN);
     lv_obj_center(title_label);
     //Draw status circles
@@ -108,8 +107,8 @@ void initializeDashboard(){
         LV_ALIGN_BOTTOM_LEFT,
         LV_ALIGN_BOTTOM_RIGHT
     };
-    const lv_coord_t distanceToBorder = 32;
-    const lv_coord_t diameter = 76;
+    const lv_coord_t distanceToBorder = 30;
+    const lv_coord_t diameter = 88;
     lv_coord_t offsets_x[NSTATUS] = {distanceToBorder, -distanceToBorder, distanceToBorder, -distanceToBorder};
     lv_coord_t offsets_y[NSTATUS] = {distanceToBorder, distanceToBorder, -distanceToBorder, -distanceToBorder};
 
@@ -120,7 +119,6 @@ void initializeDashboard(){
         lv_obj_set_style_bg_opa(status_circles[i], LV_OPA_COVER, LV_PART_MAIN);
         lv_obj_set_style_bg_color(status_circles[i], STATUS_COLORS[i], LV_PART_MAIN);
         lv_obj_set_style_border_width(status_circles[i], 0, LV_PART_MAIN);
-        //lv_obj_set_style_border_color(status_circles[i], STATUS_COLORS[i], LV_PART_MAIN);
         lv_obj_align(status_circles[i], alignments[i], offsets_x[i], offsets_y[i]);
 
         status_labels[i] = lv_label_create(status_circles[i]);
@@ -128,6 +126,8 @@ void initializeDashboard(){
         lv_obj_set_style_text_color(status_labels[i], lv_color_black(), LV_PART_MAIN);
         lv_obj_set_style_text_decor(status_labels[i], LV_TEXT_DECOR_NONE, LV_PART_MAIN);
         lv_obj_center(status_labels[i]);
+        lv_obj_set_scrollbar_mode(status_labels[i], LV_SCROLLBAR_MODE_OFF);
+        lv_label_set_long_mode(status_labels[i], LV_LABEL_LONG_WRAP);
     }
         
 }
