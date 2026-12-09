@@ -90,6 +90,7 @@ void setStatusCircleLabel(uint8_t circle_index, const char *text) {
 
 void initializeDashboard(){
     for (uint8_t i = 0; i < NSTATUS; i++) {
+        agents[i].id[0] = '\0';
         agents[i].name[0] = '\0';
     }
     //Draw the background
@@ -139,14 +140,29 @@ void changeAgentStatus(int index, bool working, const char* newName){
     setStatusCircleAnimation(index, working);
 }
 
-bool updateOrPlaceAgentStatus(const char* name, bool working) {
-    if (name == nullptr || name[0] == '\0') {
+static void setAgentId(uint8_t index, const char* id) {
+    int newLen = strlen(id);
+    int limitedLen = min(newLen, AGENTS_NAME_MAX_LEN);
+    strncpy(agents[index].id, id, limitedLen);
+    agents[index].id[limitedLen] = 0;
+}
+
+static void placeAgentInSlot(uint8_t index, const char* id, const char* name, bool working) {
+    setAgentId(index, id);
+    setStatusCircleLabel(index, name);
+    agents[index].working = working;
+    setStatusCircleAnimation(index, working);
+}
+
+bool updateOrPlaceAgentStatus(const char* id, const char* name, bool working) {
+    if (id == nullptr || id[0] == '\0' || name == nullptr || name[0] == '\0') {
         return false;
     }
 
     //First search if the agent already exists
     for (uint8_t i = 0; i < NSTATUS; i++) {
-        if (strcmp(agents[i].name, name) == 0)   {
+        if (strcmp(agents[i].id, id) == 0) {
+            setStatusCircleLabel(i, name);
             agents[i].working = working;
             setStatusCircleAnimation(i, working);
             return true;
@@ -154,19 +170,15 @@ bool updateOrPlaceAgentStatus(const char* name, bool working) {
     }
     //Check if there is a free slot
     for (uint8_t i = 0; i < NSTATUS; i++) {
-        if (agents[i].name[0] == '\0') {
-            setStatusCircleLabel(i, name);
-            agents[i].working = working;
-            setStatusCircleAnimation(i, working);
+        if (agents[i].id[0] == '\0') {
+            placeAgentInSlot(i, id, name, working);
             return true;
         }
     }
     //Check if there is a free agent
     for (uint8_t i = 0; i < NSTATUS; i++) {
         if (!agents[i].working) {
-            setStatusCircleLabel(i, name);
-            agents[i].working = working;
-            setStatusCircleAnimation(i, working);
+            placeAgentInSlot(i, id, name, working);
             return true;
         }
     }

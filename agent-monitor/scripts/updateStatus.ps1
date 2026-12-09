@@ -2,13 +2,17 @@
 param(
     [Parameter(Mandatory = $true, Position = 0)]
     [ValidateNotNullOrEmpty()]
-    [string]$IDEName,
+    [string]$AgentId,
 
     [Parameter(Mandatory = $true, Position = 1)]
     [ValidateNotNullOrEmpty()]
+    [string]$AgentName,
+
+    [Parameter(Mandatory = $true, Position = 2)]
+    [ValidateNotNullOrEmpty()]
     [string]$Working,
 
-    [Parameter(Position = 2)]
+    [Parameter(Position = 3)]
     [ValidateNotNullOrEmpty()]
     [string]$PortDevice = $null
 )
@@ -25,7 +29,7 @@ try {
     $port.Open()
     $port.DiscardInBuffer()
 
-    $command = "AT+PlaceAgentStatus=$IDEName,$Working`r"
+    $command = "AT+PlaceAgentStatus=$AgentId,$AgentName,$Working`r"
     $port.Write($command)
 
     Start-Sleep -Milliseconds 100

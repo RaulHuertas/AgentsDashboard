@@ -7,7 +7,7 @@
 
 static Stream* g_serialPort = nullptr;
 
-static const size_t AT_BUFFER_SIZE = 64;
+static const size_t AT_BUFFER_SIZE = 128;
 static char g_lineBuffer[AT_BUFFER_SIZE];
 static size_t g_lineLength = 0;
 
@@ -90,17 +90,25 @@ static void handlePlaceAgentStatus(char* payload) {
         return;
     }
 
-    char* separator = strchr(payload, ',');
-    if (separator == nullptr) {
+    char* idSeparator = strchr(payload, ',');
+    if (idSeparator == nullptr) {
         sendError("invalid_place_status_payload");
         return;
     }
 
-    *separator = '\0';
-    const char* name = payload;
-    const char* statusText = separator + 1;
+    char* nameSeparator = strchr(idSeparator + 1, ',');
+    if (nameSeparator == nullptr) {
+        sendError("invalid_place_status_payload");
+        return;
+    }
 
-    if (name[0] == '\0') {
+    *idSeparator = '\0';
+    *nameSeparator = '\0';
+    const char* id = payload;
+    const char* name = idSeparator + 1;
+    const char* statusText = nameSeparator + 1;
+
+    if (id[0] == '\0' || name[0] == '\0') {
         sendError("invalid_place_status_payload");
         return;
     }
@@ -116,7 +124,7 @@ static void handlePlaceAgentStatus(char* payload) {
     }
 
     bool working = (statusText[0] == '1');
-    if (!updateOrPlaceAgentStatus(name, working)) {
+    if (!updateOrPlaceAgentStatus(id, name, working)) {
         sendError("cannot_place_agent_status");
         return;
     }
