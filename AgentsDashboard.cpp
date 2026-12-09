@@ -97,7 +97,7 @@ void initializeDashboard(){
     lv_obj_set_style_bg_opa(lv_scr_act(), LV_OPA_COVER, LV_PART_MAIN); 
     //Draw the title
     title_label = lv_label_create(lv_scr_act());
-    lv_label_set_text(title_label, "Nuty");
+    lv_label_set_text(title_label, "OpenCode");
     lv_obj_set_style_text_color(title_label, lv_color_white(), LV_PART_MAIN);
     lv_obj_center(title_label);
     //Draw status circles
@@ -120,6 +120,7 @@ void initializeDashboard(){
         lv_obj_set_style_bg_color(status_circles[i], STATUS_COLORS[i], LV_PART_MAIN);
         lv_obj_set_style_border_width(status_circles[i], 0, LV_PART_MAIN);
         lv_obj_align(status_circles[i], alignments[i], offsets_x[i], offsets_y[i]);
+        //lv_obj_set_scrollbar_mode(status_circles[i], LV_SCROLLBAR_MODE_OFF);
 
         status_labels[i] = lv_label_create(status_circles[i]);
         lv_label_set_text(status_labels[i], agents[i].name);

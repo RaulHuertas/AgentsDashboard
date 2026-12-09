@@ -18,6 +18,7 @@ void setStatusCircleAnimation(uint8_t circle_index, bool enable);
 struct Agent{
   bool working;
   char name[AGENTS_NAME_MAX_LEN+1];
+  char id[AGENTS_NAME_MAX_LEN+1];
   Agent();
 };
 

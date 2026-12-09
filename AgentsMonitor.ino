@@ -15,7 +15,6 @@ static unsigned long startupMs = 0;
 void setup() {
   // put your setup code here, to run once:
   Serial.begin( 115200 );  //prepare for possible serial debug 
-  //Serial.println( "XIAO round screen - LVGL_Arduino" );
 
   lv_init();
   lv_xiao_disp_init();
