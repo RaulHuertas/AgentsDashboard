@@ -17,8 +17,10 @@ void setup() {
   Serial.begin( 115200 );  //prepare for possible serial debug 
 
   lv_init();
+  screen_rotation = 1;
   lv_xiao_disp_init();
   lv_xiao_touch_init();
+  
   initializeDashboard();
   initATCommandScanner(Serial);
   startupMs = millis();
