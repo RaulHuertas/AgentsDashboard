@@ -14,7 +14,7 @@ void initializeDashboard();
 void setStatusCircleColor(uint8_t circle_index, DashboardStatusColor color);
 void setStatusCircleAnimation(uint8_t circle_index, bool enable);
 #define NSTATUS  4
-#define AGENTS_NAME_MAX_LEN 32
+#define AGENTS_NAME_MAX_LEN 128
 struct Agent{
   bool working;
   char name[AGENTS_NAME_MAX_LEN+1];
@@ -25,7 +25,7 @@ struct Agent{
 void changeAgentStatus(int index, bool working, const char* newName);
 bool updateOrPlaceAgentStatus(const char* id, const char* name, bool working);
 void setStatusCircleLabel(uint8_t circle_index, const char *text);
-
+void setStatusCircleID(uint8_t circle_index, const char *text);
 
 
 #endif //_AGENTS_DASHBOARD_H 
