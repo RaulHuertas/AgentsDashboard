@@ -132,6 +132,31 @@ static void handlePlaceAgentStatus(char* payload) {
     sendOk();
 }
 
+static void handleSetTime(const char* payload) {
+    if (payload == nullptr || strlen(payload) < 5) {
+        sendError("invalid_time_payload");
+        return;
+    }
+
+    int hour = -1;
+    int minute = -1;
+    char* endPtr = nullptr;
+    hour = (int)strtol(payload, &endPtr, 10);
+    if (endPtr == nullptr || *endPtr != ':') {
+        sendError("invalid_time_format");
+        return;
+    }
+    minute = (int)strtol(endPtr + 1, &endPtr, 10);
+
+    if (hour < 0 || hour > 23 || minute < 0 || minute > 59) {
+        sendError("time_out_of_range");
+        return;
+    }
+
+    setDashboardTime(hour, minute);
+    sendOk();
+}
+
 static void processCommand(char* line) {
     if (line == nullptr || line[0] == '\0') {
         return;
@@ -163,6 +188,13 @@ static void processCommand(char* line) {
     static const size_t PLACE_STATUS_PREFIX_LEN = 20;
     if (strncmp(line, PLACE_STATUS_PREFIX, PLACE_STATUS_PREFIX_LEN) == 0) {
         handlePlaceAgentStatus(line + PLACE_STATUS_PREFIX_LEN);
+        return;
+    }
+
+    static const char* SET_TIME_PREFIX = "AT+SetTime=";
+    static const size_t SET_TIME_PREFIX_LEN = 11;
+    if (strncmp(line, SET_TIME_PREFIX, SET_TIME_PREFIX_LEN) == 0) {
+        handleSetTime(line + SET_TIME_PREFIX_LEN);
         return;
     }
 

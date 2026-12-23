@@ -11,6 +11,7 @@
 
 static bool initialStatusesApplied = false;
 static unsigned long startupMs = 0;
+static unsigned long lastMinuteCheckMs = 0;
 
 void setup() {
   // put your setup code here, to run once:
@@ -24,6 +25,7 @@ void setup() {
   initializeDashboard();
   initATCommandScanner(Serial);
   startupMs = millis();
+  lastMinuteCheckMs = millis();
 }
 
 void loop() {
@@ -31,6 +33,11 @@ void loop() {
   pollATCommandScanner();
   lv_timer_handler();  //let the GUI do its work 
   unsigned long now = millis();
+  if (now - lastMinuteCheckMs >= 60000) {
+    lastMinuteCheckMs += 60000;
+    incrementDashboardMinute();
+  }
+
   if (!initialStatusesApplied && (now - startupMs >= 2000)) {
     
     initialStatusesApplied = true;

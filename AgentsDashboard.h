@@ -26,6 +26,9 @@ void changeAgentStatus(int index, bool working, const char* newName);
 bool updateOrPlaceAgentStatus(const char* id, const char* name, bool working);
 void setStatusCircleLabel(uint8_t circle_index, const char *text);
 void setStatusCircleID(uint8_t circle_index, const char *text);
+void setDashboardTime(int hour, int minute);
+void getDashboardTime(int* hour, int* minute);
+void incrementDashboardMinute();
 
 
 #endif //_AGENTS_DASHBOARD_H 

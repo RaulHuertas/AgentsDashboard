@@ -17,6 +17,36 @@ lv_obj_t * title_label;
 lv_obj_t * status_circles[NSTATUS] = {nullptr, nullptr, nullptr, nullptr};
 lv_obj_t * status_labels[NSTATUS] = {nullptr, nullptr, nullptr, nullptr};
 
+static int g_currentHour = 0;
+static int g_currentMinute = 0;
+
+void setDashboardTime(int hour, int minute) {
+    if (hour >= 0 && hour <= 23 && minute >= 0 && minute <= 59) {
+        g_currentHour = hour;
+        g_currentMinute = minute;
+    }
+    if (title_label != nullptr) {
+        lv_label_set_text_fmt(title_label, "%02d:%02d", g_currentHour, g_currentMinute);
+    }
+}
+
+void getDashboardTime(int* hour, int* minute) {
+    if (hour != nullptr) *hour = g_currentHour;
+    if (minute != nullptr) *minute = g_currentMinute;
+}
+
+void incrementDashboardMinute() {
+    g_currentMinute++;
+    if (g_currentMinute >= 60) {
+        g_currentMinute = 0;
+        g_currentHour++;
+        if (g_currentHour >= 24) {
+            g_currentHour = 0;
+        }
+    }
+    setDashboardTime(g_currentHour, g_currentMinute);
+}
+
 static const lv_color_t STATUS_COLORS[NSTATUS] = {
     lv_color_hex(0xFFEA00), // Hi-viz yellow
     lv_color_hex(0x7B2CBF), // Purple
@@ -96,9 +126,9 @@ void initializeDashboard(){
     //Draw the background
     lv_obj_set_style_bg_color(lv_scr_act(), lv_color_black(), LV_PART_MAIN);
     lv_obj_set_style_bg_opa(lv_scr_act(), LV_OPA_COVER, LV_PART_MAIN); 
-    //Draw the title
+    //Draw the time
     title_label = lv_label_create(lv_scr_act());
-    lv_label_set_text(title_label, "OC Monitor");
+    setDashboardTime(g_currentHour, g_currentMinute);
     lv_obj_set_style_text_color(title_label, lv_color_white(), LV_PART_MAIN);
     lv_obj_center(title_label);
     //Draw status circles
